@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 68종 출시 타임라인. 1열 타임라인 / 5열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 68종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 70종 출시 타임라인. 1열 타임라인 / 5열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 70종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -800,7 +800,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-13 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-15 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1221,6 +1221,18 @@ const ITEMS = [
     role: "협업 워크 에이전트", ctx: "Anthropic", pop: 4, popLabel: "4/5 · 150개국 정식 출시",
     features: "전담 역할: Pro/Max/Team 사용자가 문서·프로젝트·분석 작업을 AI와 실시간으로 주고받으며 공동 완수하는 협업 에이전트.",
     limits: "Anthropic 워크스페이스 중심의 협업 도구로, 외부 전화 통화나 개인 생활 자동화 스케줄링과는 영역이 다름."
+  },
+  {
+    vendor: "agent", vendorName: "에이전트", name: "OpenAI Skydive", date: "2026-12-14",
+    role: "실시간 데스크톱 제어", ctx: "OpenAI · macOS", pop: 4, popLabel: "4/5 · 기존 대비 10배+ 빠른 화면 제어",
+    features: "전담 역할: macOS용 ChatGPT 데스크톱 앱에서 화면을 실시간 영상 스트림으로 보며 클릭·입력·앱 탐색을 수행하고, 화면 위 오버레이·원형 주석으로 안내. 음성/텍스트 전환 협업 지원.",
+    limits: "macOS Pro(EEA·영국·스위스 제외)·Business Premium 전용이며 Windows는 미지원. 앱 로딩 속도에 제약받고 메시지 발송·영구 삭제 전에는 확인 대기."
+  },
+  {
+    vendor: "agent", vendorName: "에이전트", name: "Gemini Agent (개인용 무료)", date: "2026-12-14",
+    role: "개인용 선제 비서", ctx: "Google · 한국 포함 4국", pop: 5, popLabel: "5/5 · 무료 앱 'Agent' 탭 선제적 비서",
+    features: "전담 역할: 연속 대화('Agent' 탭)에서 메일·캘린더·쇼핑을 연결해 아침 브리핑, 미납/일정 충돌 알림, 백그라운드 가상머신 웹 예매·가격 감시 수행. Gemini 4 Live 음성 작업 위임 무료 지원.",
+    limits: "미국·캐나다·호주·한국 우선 지원. 결제·발송은 1탭/음성 승인이 필요하며 개인 기기 로컬 앱 직접 제어는 제한."
   }
 ];
 
