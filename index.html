@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 70종 출시 타임라인. 1열 타임라인 / 5열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 70종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 73종 출시 타임라인. 1열 타임라인 / 5열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 73종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -800,7 +800,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-15 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-16 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1044,6 +1044,12 @@ const ITEMS = [
     features: "9/30 Argon(사이버 방어 선공개, 10/13 GA)에 이어 11/10 공개 모델 Gemini 4 Carbon 출시. 차세대 추론·보안·멀티모달 통합.",
     limits: "Argon 초기 제한적 공개로 일반 개발자 접근이 늦었고, 4세대 상위 라인업 확장이 아직 진행 중."
   },
+  {
+    vendor: "gemini", vendorName: "Gemini", name: "Gemini Decision 2", date: "2026-12-15",
+    ctx: "256K", pop: 4, popLabel: "4/5 · 결정 전용 프론티어 (AA Decision Index 79 공동 1위)",
+    features: "문장을 생성하지 않고 입력(텍스트·이미지·오디오·비디오·PDF)에 고정 질문 수백 개를 걸어 확률·선택·루브릭 점수를 한 번에 돌려주는 결정 전용 모델. Decision Index 79(전작 대비 +13), 지연 120~170ms, 256K 장문 평가 강화. YouTube 추천 품질 신호·Google Shopping 오퍼 판별 등 구글 내부 프로덕션 투입, Decisions API 출시 한 달 만에 30억 건 처리.",
+    limits: "점수만 반환하는 분류·판정 특화 모델이라 챗봇·문서 작성 같은 생성 작업에는 부적합. Gemini for business는 아직 공개 프리뷰 단계이고, 출력 무과금($0)이지만 공유 입력이 요청마다 1회 과금($0.10/1M)이라 질문 수보다 입력량이 비용을 좌우."
+  },
 
   // xAI Grok
   {
@@ -1223,6 +1229,12 @@ const ITEMS = [
     limits: "Anthropic 워크스페이스 중심의 협업 도구로, 외부 전화 통화나 개인 생활 자동화 스케줄링과는 영역이 다름."
   },
   {
+    vendor: "agent", vendorName: "에이전트", name: "Perplexity Agent API Browser", date: "2026-12-10",
+    role: "에이전트 웹 조작", ctx: "Perplexity · Agent API", pop: 4, popLabel: "4/5 · 접근성 트리 23개 함수 브라우저",
+    features: "전담 역할: Agent API 요청마다 샌드박스에 호스티드 Chromium을 띄우고, 페이지를 스크린샷 대신 접근성 트리(ref ID)로 읽어 클릭·입력·탭·파일 업로드/다운로드·CDP까지 23개 함수로 조작. Code Mode로 여러 페이지를 모델 호출 없이 스크립트 루프 처리 — GitHub 트렌딩 20개 저장소 수집이 16스텝·106액션·341초·$0.14. BU Bench V2.1에서 벤더 자체 브라우저 도구 대비 8.6~24.0점 우세.",
+    limits: "브라우저 호출 자체는 무과금이지만 컨테이너 시간이 샌드박스 요율(20분 블록당 $0.03)로 과금되고 요청마다 새 브라우저라 탭·쿠키·로컬스토리지가 유지되지 않음. 사이트·함수 제한 파라미터가 없어 프롬프트로만 통제해야 하고, Python 0.51.0·JS 0.46.0 SDK는 browser 툴 객체를 거부해 HTTP 직접 호출이 필요."
+  },
+  {
     vendor: "agent", vendorName: "에이전트", name: "OpenAI Skydive", date: "2026-12-14",
     role: "실시간 데스크톱 제어", ctx: "OpenAI · macOS", pop: 4, popLabel: "4/5 · 기존 대비 10배+ 빠른 화면 제어",
     features: "전담 역할: macOS용 ChatGPT 데스크톱 앱에서 화면을 실시간 영상 스트림으로 보며 클릭·입력·앱 탐색을 수행하고, 화면 위 오버레이·원형 주석으로 안내. 음성/텍스트 전환 협업 지원.",
@@ -1233,6 +1245,12 @@ const ITEMS = [
     role: "개인용 선제 비서", ctx: "Google · 한국 포함 4국", pop: 5, popLabel: "5/5 · 무료 앱 'Agent' 탭 선제적 비서",
     features: "전담 역할: 연속 대화('Agent' 탭)에서 메일·캘린더·쇼핑을 연결해 아침 브리핑, 미납/일정 충돌 알림, 백그라운드 가상머신 웹 예매·가격 감시 수행. Gemini 4 Live 음성 작업 위임 무료 지원.",
     limits: "미국·캐나다·호주·한국 우선 지원. 결제·발송은 1탭/음성 승인이 필요하며 개인 기기 로컬 앱 직접 제어는 제한."
+  },
+  {
+    vendor: "agent", vendorName: "에이전트", name: "Devin Outcomes & Budgets", date: "2026-12-14",
+    role: "성과 자율 반복", ctx: "Cognition · Devin Bots", pop: 4, popLabel: "4/5 · KPI와 예산을 쥔 자율 봇",
+    features: "전담 역할: Devin Bot에 'CI 중위 시간 5분 이하' 같은 측정 가능한 목표(Outcome)와 ACU/달러 예산을 함께 부여하면, 시작점을 스스로 찾아 Devin 세션을 병렬로 띄우고 변경마다 지표 영향을 측정해 다음 수를 결정. Cognition 도입 사례: Datadog 낭비 연 수백만 달러 절감, Devin 세션당 연산 28% 감소, CI 중위 빌드 13분→4분·통과율 80%→96%.",
+    limits: "대상이 코드·인프라 지표(SWE)로 한정. 예산이 없으면 첫 PR에서 멈추거나 수익 체감 구간에서 계속 소모하고, 예산 소진 시 추가 견적을 받아 사람 승인을 기다림. 제품 방향·머지 판단은 여전히 사람 몫."
   }
 ];
 
