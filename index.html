@@ -1296,12 +1296,12 @@ const ITEMS = [
     vendor: "other", vendorName: "기타", name: "NVIDIA Nemotron 3.5 Decision", date: "2026-12-15",
     role: "결정·라우팅 판정", ctx: "128K", pop: 4, popLabel: "4/5 · NVIDIA 첫 결정(Decision) 전용 오픈 8B",
     features: "전담 역할: 문장을 생성하지 않고 상태(텍스트·JSON)·질문·보기 목록을 받아 보기별 확률만 돌려주는 결정 전용 판정 모델. 한 요청에 질문 512개·보기 256개까지 묶어 처리하고, 상태를 한 번만 읽고 모든 질문을 동시에 답하는 fast 모드와 질문마다 상태를 다시 읽는 accurate 모드를 전환. Hugging Face Decision Index에서 5~10B급 최속(RTX PRO 6000 1장 중위 18ms·정답 태스크 평균 98ms로 전체 4위), EXO Labs DGX Spark 로컬 벤치에서도 속도-정확도 프론티어. NVFP4 4~6GB·BF16 17GB로 데스크톱에서 여러 복제를 돌릴 수 있고, OpenMDW 1.1 오픈웨이트라 자사 결정 데이터로 후학습 가능(CrowdStrike 정확도 15%↑·연산 1/5, SAP 송장 처리 98.7%, Thoughtworks 프롬프트 인젝션 59/66·민감정보 72/72를 0.48초).",
-    limits: "모델 카드가 확률은 정답 확률로 보정(calibrated)된 값이 아니고, 공유 상태(fast) 모드는 정확도가 낮아질 수 있으며, 전용 안전·가드레일 모델을 대체하지 않는다고 명시. 생성·작성은 못 하고 점수·선택만 돌려주므로 저신뢰 호출은 더 큰 모델이나 사람에게 넘기는 구조가 전제. 8B 체급이라 깊은 추론·장문 작성은 상위 모델 몫이고, 128K 컨텍스트로 요청이 길면 에스컬레이션 비용이 늘어남."
+    limits: "모델 카드가 확률은 정답 확률로 보정(calibrated)된 값이 아니고, 공유 상태(fast) 모드는 정확도가 낮아질 수 있으며, 전용 안전·가드레일 모델을 대체하지 않는다고 명시. 생성·작성은 못 하고 점수·선택만 돌려주므로 저신뢰 호출은 더 큰 모델이나 사람에게 넘기는 구조가 전제. 8B 체급이라 깊은 추론·장문 작성은 상위 모델 몫이고, 128K 컨텍스트 상한이 있어 아주 긴 문서·추적 로그는 나줄 넣어야 함."
   },
   {
     vendor: "other", vendorName: "기타", name: "DeepSeek-V4.1-Flash-1214", date: "2026-12-14",
     role: "오픈 코딩·컴퓨터 유즈", ctx: "1M (출력 256K+)", pop: 4, popLabel: "4/5 · MIT 오픈웨이트로 GPT-6.2 Sol에 0.4점차",
-    features: "전담 역할: V4.1-Flash-1017의 후속 체크포인트로 웹·앱·API를 동시에 전환(모델 ID deepseek-flash·호출 방식·가격 그대로, 구 ID deepseek-v4-flash·vision-exp는 이 모델로 자동 연결). 병렬 도구 호출로 총 출력 길이는 비슷하게 둔 채 왕복 대기를 줄여 끝-끝 작업 시간을 단축. 자체 벤치(Claude Code 하네스)에서 Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 0.1 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7. 화면을 읽고 백그라운드로 PC를 조작하는 Computer Use를 정식 지원(DeepSeek Harness 0.3.0-rc2·Codex·Claude Code·OpenCode)하고, 영상 속 동적 장면을 3D로 재현하는 바이브코딩도 강화. 763B MoE·1M 컨텍스트, 엔비디아 GPU와 화웨이 어센드 950DT 공동 학습, MIT 라이선스로 HF·ModelScope 공개.",
+    features: "전담 역할: V4.1-Flash-1017의 후속 체크포인트로 웹·앱·API를 동시에 전환(모델 ID deepseek-flash·호출 방식·가격 그대로, 구 ID deepseek-v4-flash·vision-exp는 이 모델로 자동 연결). 병렬 도구 호출로 총 출력 길이는 비슷하게 둔 채 왕복 대기를 줄여 끝-끝 작업 시간을 단축. 자체 벤치(Claude Code 하네스)에서 Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 0.1 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7. 화면을 읽고 백그라운드로 PC를 조작하는 Computer Use를 정식 지원(DeepSeek Harness 0.3.0-rc2·Codex·Claude Code·OpenCode)하고, 영상 속 동적 장면을 3D로 재현하는 바이브코딩도 강화. 763B 파라미터·1M 컨텍스트, 엔비디아 GPU와 화웨이 어센드 950DT 공동 학습, MIT 라이선스로 HF·ModelScope 공개.",
     limits: "모든 벤치가 자체 보고로 독립 검증이 없고(OSWorld는 인터넷 없는 82과제 오프라인 부분집합), 병렬 도구 호출 기여도를 분리한 ablation도 미공개. GPT-6.2 Sol 61.5·Kimi K3.1 Pro 68.2·Claude Opus 5.5 66.4 대비 아직 열세라고 자인. Computer Use는 별도 에이전트 프레임워크·사용자 권한·명확한 지시가 필요하고 승인한 앱만 조작하며, 1017·V4-Pro는 이 기능용 학습이 없어 비권장."
   }
 ];
