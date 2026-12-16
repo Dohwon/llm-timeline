@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 73종 출시 타임라인. 1열 타임라인 / 5열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok 및 주요 AI 에이전트 73종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 75종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 75종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -29,6 +29,8 @@
     --grok-soft: rgba(17, 24, 39, 0.09);
     --agent: #7c3aed;
     --agent-soft: rgba(124, 58, 237, 0.12);
+    --other: #64748b;
+    --other-soft: rgba(100, 116, 139, 0.12);
     --danger-bg: rgba(239, 68, 68, 0.08);
     --danger-text: #dc2626;
     --pickle-bg: rgba(249, 115, 22, 0.12);
@@ -52,6 +54,8 @@
       --grok-soft: rgba(229, 231, 235, 0.12);
       --agent: #a78bfa;
       --agent-soft: rgba(167, 139, 250, 0.14);
+      --other: #94a3b8;
+      --other-soft: rgba(148, 163, 184, 0.16);
       --danger-bg: rgba(248, 113, 113, 0.12);
       --danger-text: #f87171;
       --pickle-bg: rgba(251, 146, 60, 0.14);
@@ -170,6 +174,7 @@
   .chip[data-vendor="gemini"].active { background: var(--gemini); color: #fff; border-color: var(--gemini); }
   .chip[data-vendor="grok"].active { background: var(--grok); color: var(--bg); border-color: var(--grok); }
   .chip[data-vendor="agent"].active { background: var(--agent); color: #fff; border-color: var(--agent); }
+  .chip[data-vendor="other"].active { background: var(--other); color: #fff; border-color: var(--other); }
 
   .mode-group {
     display: flex;
@@ -563,7 +568,7 @@
   }
 
   .lanes-canvas {
-    min-width: 1080px;
+    min-width: 1200px;
     width: 100%;
   }
 
@@ -588,7 +593,7 @@
 
   body[data-layout="lanes"] .lane-headers {
     display: grid;
-    grid-template-columns: 72px repeat(5, minmax(0, 1fr));
+    grid-template-columns: 72px repeat(6, minmax(0, 1fr));
     gap: 10px;
     align-items: center;
   }
@@ -602,7 +607,7 @@
   .lanes-grid {
     position: relative;
     display: grid;
-    grid-template-columns: 72px repeat(5, minmax(0, 1fr));
+    grid-template-columns: 72px repeat(6, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -690,8 +695,31 @@
       display: none;
     }
 
+    /* 좁은 레인 칸에서도 모델명이 사라지지 않도록 역할 뱃지는 줄이고 이름이 자리를 갖는다 */
+    .lane-node .node-title-group {
+      gap: 4px;
+    }
+
+    .lane-node .role-pill {
+      max-width: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lane-node .node-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
     .lane-node.v-agent .role-pill {
-      display: inline-block;
+      display: none;
     }
 
     .lane-node .dropdown {
@@ -704,9 +732,14 @@
     }
 
     .lane-col[data-vendor="grok"] .lane-node .dropdown,
-    .lane-col[data-vendor="agent"] .lane-node .dropdown {
+    .lane-col[data-vendor="agent"] .lane-node .dropdown,
+    .lane-col[data-vendor="other"] .lane-node .dropdown {
       left: auto;
       right: 0;
+    }
+
+    .lane-node.v-other .role-pill {
+      display: none;
     }
 
     .lane-node.flip-up .dropdown {
@@ -720,6 +753,7 @@
   .v-gemini { --vendor-color: var(--gemini); --vendor-soft: var(--gemini-soft); }
   .v-grok { --vendor-color: var(--grok); --vendor-soft: var(--grok-soft); }
   .v-agent { --vendor-color: var(--agent); --vendor-soft: var(--agent-soft); }
+  .v-other { --vendor-color: var(--other); --vendor-soft: var(--other-soft); }
   .v-agent.is-pickle { --vendor-color: var(--pickle-border); --vendor-soft: var(--pickle-bg); }
 
   .vendor-pill {
@@ -744,7 +778,7 @@
     <div class="title-row">
       <div>
         <h1>LLM · AI 에이전트 출시 타임라인</h1>
-        <div class="subtitle">2022.11 ~ 2026.12 · GPT · Claude · Gemini · Grok · 주요 에이전트(붕붕 포함)</div>
+        <div class="subtitle">2022.11 ~ 2026.12 · GPT · Claude · Gemini · Grok · 주요 에이전트(붕붕 포함) · 기타 오픈 모델</div>
       </div>
       <div class="hint-pill">🖱️ 출시일에 커서 올리면 드롭다운 · 떼면 자동 닫힘 (모바일은 탭)</div>
     </div>
@@ -752,7 +786,7 @@
     <div class="controls">
       <div class="view-mode-tabs" id="view-mode-tabs" role="tablist" aria-label="보기 모드">
         <button type="button" class="mode-tab" id="tab-list" data-mode="list" role="tab" aria-selected="false">📜 1열 모드</button>
-        <button type="button" class="mode-tab active" id="tab-lanes" data-mode="lanes" role="tab" aria-selected="true">📊 종류별 보기 (5열)</button>
+        <button type="button" class="mode-tab active" id="tab-lanes" data-mode="lanes" role="tab" aria-selected="true">📊 종류별 보기 (6열)</button>
       </div>
 
       <div class="filter-group" id="filters">
@@ -762,6 +796,7 @@
         <button class="chip" data-vendor="gemini"><span class="dot" style="background:var(--gemini)"></span>Gemini</button>
         <button class="chip" data-vendor="grok"><span class="dot" style="background:var(--grok)"></span>Grok</button>
         <button class="chip" data-vendor="agent"><span class="dot" style="background:var(--agent)"></span>🤖 AI 에이전트</button>
+        <button class="chip" data-vendor="other"><span class="dot" style="background:var(--other)"></span>🧩 기타 (NVIDIA·DeepSeek)</button>
       </div>
       <div class="mode-group">
         <button class="toggle-btn active" id="btn-order">최신순 ↓</button>
@@ -775,7 +810,7 @@
 
     <!-- 종류별 보기 (5열 병렬 레인 모드) -->
     <div class="lanes-scroll-wrapper" id="lanes-scroll-wrapper">
-      <div class="mobile-lanes-hint">↔️ 5개 레인이 나란히 펼쳐져 있습니다. 좌우로 스크롤해서 비교해 보세요.</div>
+      <div class="mobile-lanes-hint">↔️ 6개 레인이 나란히 펼쳐져 있습니다. 좌우로 스크롤해서 비교해 보세요.</div>
       <div class="lanes-canvas">
         <div class="lane-headers" id="lane-headers">
           <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-3);text-align:right;padding-right:10px;">시간축</div>
@@ -793,6 +828,9 @@
           </div>
           <div class="lane-header-item v-agent" style="background:var(--agent-soft);color:var(--agent);">
             <span>🤖 AI 에이전트</span><span class="count" id="cnt-agent"></span>
+          </div>
+          <div class="lane-header-item v-other" style="background:var(--other-soft);color:var(--other);">
+            <span>🧩 기타 (NVIDIA·DeepSeek)</span><span class="count" id="cnt-other"></span>
           </div>
         </div>
         <div class="lanes-view" id="lanes-view"></div>
@@ -1251,6 +1289,20 @@ const ITEMS = [
     role: "성과 자율 반복", ctx: "Cognition · Devin Bots", pop: 4, popLabel: "4/5 · KPI와 예산을 쥔 자율 봇",
     features: "전담 역할: Devin Bot에 'CI 중위 시간 5분 이하' 같은 측정 가능한 목표(Outcome)와 ACU/달러 예산을 함께 부여하면, 시작점을 스스로 찾아 Devin 세션을 병렬로 띄우고 변경마다 지표 영향을 측정해 다음 수를 결정. Cognition 도입 사례: Datadog 낭비 연 수백만 달러 절감, Devin 세션당 연산 28% 감소, CI 중위 빌드 13분→4분·통과율 80%→96%.",
     limits: "대상이 코드·인프라 지표(SWE)로 한정. 예산이 없으면 첫 PR에서 멈추거나 수익 체감 구간에서 계속 소모하고, 예산 소진 시 추가 견적을 받아 사람 승인을 기다림. 제품 방향·머지 판단은 여전히 사람 몫."
+  },
+
+  // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
+  {
+    vendor: "other", vendorName: "기타", name: "NVIDIA Nemotron 3.5 Decision", date: "2026-12-15",
+    role: "결정·라우팅 판정", ctx: "128K", pop: 4, popLabel: "4/5 · NVIDIA 첫 결정(Decision) 전용 오픈 8B",
+    features: "전담 역할: 문장을 생성하지 않고 상태(텍스트·JSON)·질문·보기 목록을 받아 보기별 확률만 돌려주는 결정 전용 판정 모델. 한 요청에 질문 512개·보기 256개까지 묶어 처리하고, 상태를 한 번만 읽고 모든 질문을 동시에 답하는 fast 모드와 질문마다 상태를 다시 읽는 accurate 모드를 전환. Hugging Face Decision Index에서 5~10B급 최속(RTX PRO 6000 1장 중위 18ms·정답 태스크 평균 98ms로 전체 4위), EXO Labs DGX Spark 로컬 벤치에서도 속도-정확도 프론티어. NVFP4 4~6GB·BF16 17GB로 데스크톱에서 여러 복제를 돌릴 수 있고, OpenMDW 1.1 오픈웨이트라 자사 결정 데이터로 후학습 가능(CrowdStrike 정확도 15%↑·연산 1/5, SAP 송장 처리 98.7%, Thoughtworks 프롬프트 인젝션 59/66·민감정보 72/72를 0.48초).",
+    limits: "모델 카드가 확률은 정답 확률로 보정(calibrated)된 값이 아니고, 공유 상태(fast) 모드는 정확도가 낮아질 수 있으며, 전용 안전·가드레일 모델을 대체하지 않는다고 명시. 생성·작성은 못 하고 점수·선택만 돌려주므로 저신뢰 호출은 더 큰 모델이나 사람에게 넘기는 구조가 전제. 8B 체급이라 깊은 추론·장문 작성은 상위 모델 몫이고, 128K 컨텍스트로 요청이 길면 에스컬레이션 비용이 늘어남."
+  },
+  {
+    vendor: "other", vendorName: "기타", name: "DeepSeek-V4.1-Flash-1214", date: "2026-12-14",
+    role: "오픈 코딩·컴퓨터 유즈", ctx: "1M (출력 256K+)", pop: 4, popLabel: "4/5 · MIT 오픈웨이트로 GPT-6.2 Sol에 0.4점차",
+    features: "전담 역할: V4.1-Flash-1017의 후속 체크포인트로 웹·앱·API를 동시에 전환(모델 ID deepseek-flash·호출 방식·가격 그대로, 구 ID deepseek-v4-flash·vision-exp는 이 모델로 자동 연결). 병렬 도구 호출로 총 출력 길이는 비슷하게 둔 채 왕복 대기를 줄여 끝-끝 작업 시간을 단축. 자체 벤치(Claude Code 하네스)에서 Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 0.1 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7. 화면을 읽고 백그라운드로 PC를 조작하는 Computer Use를 정식 지원(DeepSeek Harness 0.3.0-rc2·Codex·Claude Code·OpenCode)하고, 영상 속 동적 장면을 3D로 재현하는 바이브코딩도 강화. 763B MoE·1M 컨텍스트, 엔비디아 GPU와 화웨이 어센드 950DT 공동 학습, MIT 라이선스로 HF·ModelScope 공개.",
+    limits: "모든 벤치가 자체 보고로 독립 검증이 없고(OSWorld는 인터넷 없는 82과제 오프라인 부분집합), 병렬 도구 호출 기여도를 분리한 ablation도 미공개. GPT-6.2 Sol 61.5·Kimi K3.1 Pro 68.2·Claude Opus 5.5 66.4 대비 아직 열세라고 자인. Computer Use는 별도 에이전트 프레임워크·사용자 권한·명확한 지시가 필요하고 승인한 앱만 조작하며, 1017·V4-Pro는 이 기능용 학습이 없어 비권장."
   }
 ];
 
@@ -1278,7 +1330,7 @@ tabList.addEventListener("click", () => setMode("list"));
 tabLanes.addEventListener("click", () => setMode("lanes"));
 
 function updateCounts() {
-  ["gpt", "claude", "gemini", "grok", "agent"].forEach(v => {
+  ["gpt", "claude", "gemini", "grok", "agent", "other"].forEach(v => {
     const c = ITEMS.filter(m => m.vendor === v).length;
     const el = document.getElementById("cnt-" + v);
     if (el) el.textContent = c + "종";
@@ -1298,7 +1350,7 @@ function createNodeHTML(m, isLane = false) {
   const isAgent = m.vendor === "agent";
   const metaText = isAgent
     ? `📅 ${m.date} · ${m.ctx}`
-    : `📅 ${m.date} · 컨텍스트 ${m.ctx}`;
+    : (m.role ? `📅 ${m.date} · ${m.role} · 컨텍스트 ${m.ctx}` : `📅 ${m.date} · 컨텍스트 ${m.ctx}`);
   const featureLabel = isAgent ? "🎯 하는 역할" : "✨ 모델 특징";
 
   return `
@@ -1306,7 +1358,7 @@ function createNodeHTML(m, isLane = false) {
       <div class="node-top">
         <div class="node-title-group">
           ${!isLane ? `<span class="vendor-pill">${m.vendorName}</span>` : ""}
-          ${m.role ? `<span class="role-pill">${m.role}</span>` : ""}
+          ${m.role && isAgent ? `<span class="role-pill">${m.role}</span>` : ""}
           <span class="node-name">${m.name}</span>
         </div>
         <span class="node-date-inline">${shortDate}</span>
@@ -1413,7 +1465,7 @@ function renderLanes() {
   });
   grid.appendChild(ruler);
 
-  const vendors = ["gpt", "claude", "gemini", "grok", "agent"];
+  const vendors = ["gpt", "claude", "gemini", "grok", "agent", "other"];
   vendors.forEach(v => {
     const col = document.createElement("div");
     col.className = `lane-col v-${v}`;
@@ -1428,8 +1480,8 @@ function renderLanes() {
 
     vItems.forEach(m => {
       let y = dateToY(m.date);
-      if (y - prevY < 46) {
-        y = prevY + 46;
+      if (y - prevY < 56) {
+        y = prevY + 56;
       }
       prevY = y;
 
