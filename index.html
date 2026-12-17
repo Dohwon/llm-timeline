@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-17 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-18 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1302,8 +1302,20 @@ const ITEMS = [
     features: "전담 역할: Devin Bot에 'CI 중위 시간 5분 이하' 같은 측정 가능한 목표(Outcome)와 ACU/달러 예산을 함께 부여하면, 시작점을 스스로 찾아 Devin 세션을 병렬로 띄우고 변경마다 지표 영향을 측정해 다음 수를 결정. Cognition 도입 사례: Datadog 낭비 연 수백만 달러 절감, Devin 세션당 연산 28% 감소, CI 중위 빌드 13분→4분·통과율 80%→96%.",
     limits: "대상이 코드·인프라 지표(SWE)로 한정. 예산이 없으면 첫 PR에서 멈추거나 수익 체감 구간에서 계속 소모하고, 예산 소진 시 추가 견적을 받아 사람 승인을 기다림. 제품 방향·머지 판단은 여전히 사람 몫."
   },
+  {
+    vendor: "agent", vendorName: "에이전트", name: "Cursor Live Apps", date: "2026-12-16",
+    role: "앱 생성·배포 완결", ctx: "Cursor · Cloud Agents", pop: 4, popLabel: "4/5 · 스캐폴딩부터 Postgres·SSO·도메인 호스팅까지",
+    features: "전담 역할: 프롬프트 한 번으로 클라우드 에이전트가 앱 구조를 짜고, 필요 시 Postgres DB 프로비저닝·Cursor SSO 로그인 연동·정적/에이전트 보안 검사를 거쳐 지정 도메인에 바로 호스팅. Cursor Origin·GitHub 저장소 연동, 팀 관리자용 앱/시크릿 인벤토리 및 게시 중지 제어 지원.",
+    limits: "클라우드 에이전트가 켜진 유료 플랜 전용이며 GitLab 저장소는 아직 미지원. 보안 검사는 기본 게이트 역할일 뿐 프로덕션 무결성을 전적으로 보증하지 않으며, 최종 게시는 사람 확인이 필수."
+  },
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
+  {
+    vendor: "other", vendorName: "기타", name: "Meta Muse Realtime Voice", date: "2026-12-17",
+    role: "에이전트 음성·비동기 위임", ctx: "WebSocket · 11개 언어", pop: 4, popLabel: "4/5 · $0.02/분 · 말하면서 백그라운드 에이전트 위임",
+    features: "전담 역할: 기존 에이전트의 도구·정책을 유지한 채 저지연 실시간 음성(speech-to-speech) 대화만 앞단에서 맡는 프론티어 모델(Cosmos 플랫폼). 조회·추론·작업이 필요하면 클라이언트 측 자체 에이전트나 서버 측 Muse 모델(Responses API)에 비동기로 위임하고, 백그라운드에서 여러 도구가 도는 동안 대화를 끊김 없이 이어감. 200종+ 음성·한국어 포함 11개 언어(대화 중 전환 가능)·endpointing 지연(200~1,000ms) 제어·양방향 전사 지원. 세션 분당 $0.02 + 위임 추론 토큰 별도, 최대 60분 세션.",
+    limits: "오픈웨이트가 아닌 Meta Model API 전용 유료 서비스이며, API 키 보호를 위해 웹/모바일 앱은 반드시 서버 중계(LiveKit·Pipecat 등)를 거쳐 연결해야 함. 자체 비전 입력은 없어 카메라 화면 이해는 Muse Ember 등 별도 모델 설명을 붙여야 함."
+  },
   {
     vendor: "other", vendorName: "기타", name: "NVIDIA Nemotron 3.5 Decision", date: "2026-12-15",
     role: "결정·라우팅 판정", ctx: "128K", pop: 4, popLabel: "4/5 · NVIDIA 첫 결정(Decision) 전용 오픈 8B",
