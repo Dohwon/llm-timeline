@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-18 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-19 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -927,6 +927,12 @@ const ITEMS = [
     ctx: "1M+", pop: 5, popLabel: "5/5 · 2026년 12월 현역 최선두",
     features: "6.2(11/17)에 이어 12월 11일 출시된 최신 Astra. 에이전트 자율 완결성과 고난도 추론 일관성을 극대화.",
     limits: "출시 직후(2일 차)로 실사용 검증 축적 중. 폐쇄형 가중치(오픈소스 미공개) 및 고비용 구조."
+  },
+  {
+    vendor: "gpt", vendorName: "GPT", name: "GPT-Live-1.2", date: "2026-12-18",
+    ctx: "Full-Duplex · API/앱", pop: 5, popLabel: "5/5 · 보고·듣고·말하기 동시 처리(네이티브 라이브 비디오)",
+    features: "네이티브 full-duplex 비디오를 지원해 카메라·화면 공유를 보며 동시에 듣고 말하는 실시간 음성 모델(Free/Go용 경량판 Quip 동시 출시). ChatGPT·Codex·Dots 기본 음성 탑재, API에 한국어 포함 10개 신규 보이스(총 40개) 추가 및 복잡한 추론은 프론티어 모델에 위임.",
+    limits: "빠른 움직임·작은 글씨를 놓치거나 건너뛴 단계를 완료했다고 오인할 수 있음. 폐쇄형 API/구독 전용."
   },
 
   // Anthropic Claude
@@ -1099,6 +1105,12 @@ const ITEMS = [
     ctx: "Gemini 4 기반 · API", pop: 4, popLabel: "4/5 · 사이버 방어 특화 (SEC-bench Pro 92.2%)",
     features: "취약점 발굴·익스플로잇·모의해킹·패치·악성코드 리버스 엔지니어링·보안 운영·AI 레드티밍 7대 역량에 특화한 프론티어 사이버 방어 모델. SEC-bench Pro 92.2% pass@1 달성 및 프롬프트 인젝션 저항성을 Gemini 4 Neon(2.3%) 대비 7배 이상 강화. $6/$30(1M 토큰), Wiz Red Agent와 Google CodeMender에 탑재.",
     limits: "일반 대중·개발자용 공개 모델이 아니라 엄격한 심사를 거친 'Fairwind Beacon' 등급 파트너(핵심 인프라 운영사·정부·인가 보안 연구기관)에게만 제한 제공."
+  },
+  {
+    vendor: "gemini", vendorName: "Gemini", name: "Gemini Helium", date: "2026-12-18",
+    ctx: "1M · $1.50/$7.50", pop: 4, popLabel: "4/5 · 고빈도 코딩·병렬 서브에이전트용 고속 일꾼",
+    features: "Gemini Hydrogen 기반으로 출력 토큰을 40% 이상 줄이고 속도와 비용 효율을 끌어올린 실행 특화 모델. 라이브 코딩 비용 20~30% 절감 및 턴 속도 최대 2배, 개발자 코드 되돌림(revert) 40% 감소. AutomationBench v1.5 52.0%로 다단계 업무 최상위. API·AI Studio·Antigravity·Workspace 전면 배포.",
+    limits: "최상위 프론티어 설계·초고난도 추론은 대형 모델이 맡고 본체는 대량·병렬 실행과 도구 호출에 최적화된 모델."
   },
 
   // xAI Grok
@@ -1307,6 +1319,12 @@ const ITEMS = [
     role: "앱 생성·배포 완결", ctx: "Cursor · Cloud Agents", pop: 4, popLabel: "4/5 · 스캐폴딩부터 Postgres·SSO·도메인 호스팅까지",
     features: "전담 역할: 프롬프트 한 번으로 클라우드 에이전트가 앱 구조를 짜고, 필요 시 Postgres DB 프로비저닝·Cursor SSO 로그인 연동·정적/에이전트 보안 검사를 거쳐 지정 도메인에 바로 호스팅. Cursor Origin·GitHub 저장소 연동, 팀 관리자용 앱/시크릿 인벤토리 및 게시 중지 제어 지원.",
     limits: "클라우드 에이전트가 켜진 유료 플랜 전용이며 GitLab 저장소는 아직 미지원. 보안 검사는 기본 게이트 역할일 뿐 프로덕션 무결성을 전적으로 보증하지 않으며, 최종 게시는 사람 확인이 필수."
+  },
+  {
+    vendor: "agent", vendorName: "에이전트", name: "Perplexity for Engineering", date: "2026-12-17",
+    role: "로컬·원격 코딩 에이전트", ctx: "Perplexity · Mac/Linux/Cloud", pop: 4, popLabel: "4/5 · 다중 기기 연결 및 작업 중 모델 교차 전환",
+    features: "전담 역할: Mac 앱·CLI에서 로컬 워크스테이션과 원격 Linux·GPU 서버(Connected Devices)를 묶어 코드를 실행하는 엔지니어링 에이전트. 하나의 컨텍스트(Code Mode)를 유지한 채 작업 중간에 프론티어 모델을 바꾸고 작성자·리뷰어 2모델 페어링 및 노트북을 닫아도 도는 Perplexity Teammates 지원.",
+    limits: "구독자 전용 기능이며 원격 서버 연결·보안 권한 설정이 선행되어야 함. Windows 네이티브 앱 지원 범위는 Mac/Linux 대비 제한."
   },
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
