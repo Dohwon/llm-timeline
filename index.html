@@ -1525,20 +1525,33 @@ function renderLanes() {
     .slice()
     .sort((a, b) => sortOrder === "desc" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
 
-  const minMs = new Date("2022-11-01").getTime();
-  const maxMs = new Date("2026-12-23").getTime();
-  const pxPerMonth = 52;
-  const totalMonths = (maxMs - minMs) / (1000 * 60 * 60 * 24 * 30.4375);
-  const totalHeight = Math.round(totalMonths * pxPerMonth) + 140;
+  const vendors = ["gpt", "claude", "gemini", "grok", "agent", "other"];
+  const SLOT_H = 62;
+  const BAND_PAD = 18;
 
-  function dateToY(dateStr) {
-    const ms = new Date(dateStr).getTime();
-    const ratio = (ms - minMs) / (maxMs - minMs);
-    const y = sortOrder === "desc"
-      ? 40 + (1 - ratio) * (totalHeight - 100)
-      : 40 + ratio * (totalHeight - 100);
-    return Math.round(y);
-  }
+  // 월별(YYYY-MM) 공통 밴드를 만들어 6개 열의 가로 날짜 높이가 절대 어긋나지 않게 정렬
+  const monthSet = new Set(items.map(m => m.date.slice(0, 7)));
+  const months = Array.from(monthSet).sort((a, b) =>
+    sortOrder === "desc" ? b.localeCompare(a) : a.localeCompare(b)
+  );
+
+  const monthTop = {};
+  const monthHeight = {};
+  let cursorY = 16;
+
+  months.forEach(ym => {
+    let maxInMonth = 1;
+    vendors.forEach(v => {
+      const cnt = items.filter(m => m.vendor === v && m.date.slice(0, 7) === ym).length;
+      if (cnt > maxInMonth) maxInMonth = cnt;
+    });
+    const h = maxInMonth * SLOT_H + BAND_PAD;
+    monthTop[ym] = cursorY;
+    monthHeight[ym] = h;
+    cursorY += h;
+  });
+
+  const totalHeight = Math.max(cursorY + 60, 240);
 
   lanesEl.innerHTML = "";
   const grid = document.createElement("div");
@@ -1548,16 +1561,12 @@ function renderLanes() {
   const ruler = document.createElement("div");
   ruler.className = "time-ruler";
 
-  const ticks = [
-    "2022-11-01", "2023-06-01", "2024-01-01", "2024-07-01",
-    "2025-01-01", "2025-07-01", "2026-01-01", "2026-07-01", "2026-12-01"
-  ];
-  ticks.forEach(t => {
-    const y = dateToY(t);
+  months.forEach(ym => {
+    const y = monthTop[ym];
     const tick = document.createElement("div");
     tick.className = "ruler-tick";
-    tick.style.top = y + "px";
-    tick.innerHTML = `<span>${t.slice(0, 7).replace("-", ".")}</span>`;
+    tick.style.top = (y + 24) + "px";
+    tick.innerHTML = `<span>${ym.replace("-", ".")}</span>`;
     ruler.appendChild(tick);
 
     const line = document.createElement("div");
@@ -1567,7 +1576,6 @@ function renderLanes() {
   });
   grid.appendChild(ruler);
 
-  const vendors = ["gpt", "claude", "gemini", "grok", "agent", "other"];
   vendors.forEach(v => {
     const col = document.createElement("div");
     col.className = `lane-col v-${v}`;
@@ -1577,23 +1585,18 @@ function renderLanes() {
       col.style.opacity = "0.22";
     }
 
-    const vItems = items.filter(m => m.vendor === v);
-    let prevY = -999;
-
-    vItems.forEach(m => {
-      let y = dateToY(m.date);
-      if (y - prevY < 56) {
-        y = prevY + 56;
-      }
-      prevY = y;
-
-      const node = document.createElement("div");
-      node.className = `node-wrap lane-node v-${v}${m.isPickle ? " is-pickle" : ""}`;
-      if (y > totalHeight - 280) node.classList.add("flip-up");
-      node.style.top = y + "px";
-      node.innerHTML = createNodeHTML(m, true);
-      attachInteraction(node);
-      col.appendChild(node);
+    months.forEach(ym => {
+      const bandItems = items.filter(m => m.vendor === v && m.date.slice(0, 7) === ym);
+      bandItems.forEach((m, idx) => {
+        const y = monthTop[ym] + 9 + idx * SLOT_H;
+        const node = document.createElement("div");
+        node.className = `node-wrap lane-node v-${v}${m.isPickle ? " is-pickle" : ""}`;
+        if (y > totalHeight - 280) node.classList.add("flip-up");
+        node.style.top = y + "px";
+        node.innerHTML = createNodeHTML(m, true);
+        attachInteraction(node);
+        col.appendChild(node);
+      });
     });
 
     grid.appendChild(col);
