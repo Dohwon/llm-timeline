@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 92종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 92종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 94종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 94종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-23 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-24 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1358,6 +1358,18 @@ const ITEMS = [
   },
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
+  {
+    vendor: "other", vendorName: "기타", name: "Z.ai GLM-5.4", date: "2026-12-23",
+    role: "오픈 루프 MoE · 멀티모달", ctx: "1M (출력 128K)", pop: 4, popLabel: "4/5 · 첫 Loop Transformer 플래그십 · 오픈웨이트 공개",
+    features: "Z.ai의 첫 Loop Transformer 멀티모달 MoE 플래그십(754B 전체·~32B 활성). 저장 레이어 78개 중 중간 28개 레이어를 2회 루프 실행해 파라미터 증가 없이 실효 깊이 106레이어를 확보. 텍스트·이미지·비디오 입력과 1M 컨텍스트·128K 출력을 지원하며 vLLM·SGLang Day-0 지원(API $1.40/$4.40/MTok, AA Index v5 37점).",
+    limits: "MXFP8 오픈웨이트 로컬/자체 구동에는 GB300·B300·H200급 다중 GPU 인프라가 필요. 256K 다중 값 열거(RULER2 multi-value 25.24%) 등 긴 문서의 전수 나열 정밀도는 제한적."
+  },
+  {
+    vendor: "other", vendorName: "기타", name: "Mistral Voxtral 3.1", date: "2026-12-21",
+    role: "음성 STT·실시간·TTS", ctx: "API · 54개국어", pop: 4, popLabel: "4/5 · DAIS-2 WER 8.84% (오류 40%+ 감소)",
+    features: "Mistral의 4종 오디오 모델 패밀리(Public Preview). 오프라인 STT(Small $0.004/분·Mini $0.0035/분, 화자분리·54개국어), 500ms 미만 실시간 스트리밍·턴 종료 감지 STT(Realtime $0.008/분, 46개 언어/방언), 감정 표현·43개 보이스·보이스 클로닝 TTS(Mini TTS $13/100만자, 39개국어). API 2GB 장시간 오디오 및 EU/US 호스팅 지원.",
+    limits: "Public Preview 단계로 GA 일정 미정이며, 오픈웨이트가 공개되지 않은 Mistral 호스팅 API 전용 모델."
+  },
   {
     vendor: "other", vendorName: "기타", name: "Kimi K3.2 Flash", date: "2026-12-22",
     role: "경량·저비용 멀티모달", ctx: "1M · $0.30/$1.20", pop: 4, popLabel: "4/5 · 첫 Flash 모델 · 중국산 칩 최적화",
