@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 94종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 94종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 96종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 96종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-24 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-25 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1358,6 +1358,18 @@ const ITEMS = [
   },
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
+  {
+    vendor: "other", vendorName: "기타", name: "MiniCPM-o 5.5", date: "2026-12-23",
+    role: "풀듀플렉스 옴니모달 에이전트", ctx: "API · 35B-A3B MoE", pop: 4, popLabel: "4/5 · 발화 중 추론·도구 호출 (OmniAgent-Flow)",
+    features: "ModelBest·OpenBMB·THUNLP의 네이티브 풀듀플렉스 옴니모달 에이전트(35B 전체·~3B 활성 MoE). 실시간 WebSocket API(`fc_duplex: true`)로 듣고 보며 말하는 도중 추론과 외부 도구 호출을 끊김 없이 실행. LES 2.0 온디바이스 최적화로 메모리 82% 절감(42.4→7.58GiB)·P95 지연 0.88초·iPad 실시간 구동 주장.",
+    limits: "현재 글로벌 API·플레이그라운드만 공개됐고 오픈웨이트 가중치·배포 코드·컨텍스트 길이·API 가격은 미공개. 성능·메모리·지연 수치는 개발사 자체 측정."
+  },
+  {
+    vendor: "other", vendorName: "기타", name: "NVIDIA Dory2.0 4B", date: "2026-12-22",
+    role: "오픈 루프형 경량 LLM", ctx: "256K (4B Dense 하이브리드)", pop: 4, popLabel: "4/5 · 4루프로 AIME25 74.8→94.6 · OpenMDW 1.1",
+    features: "NVIDIA Nemotron-Labs의 루프형 4B 하이브리드 모델(GDP+Attention 52레이어 중 중간 24레이어를 요청당 1~4회 반복 실행). 단일 체크포인트로 연산 예산과 정확도를 조절하며 4루프에서 AIME25 74.8→94.6·SWE-bench Verified 47.1→65.5·출력 토큰 44% 절감, 자기 투기적 디코딩 1.78배 가속 지원. BF16·NVFP4·GGUF 가중치 공개.",
+    limits: "호스팅 API·독립 벤치마크 미제공(수치는 NVIDIA 자체 평가). 반복 루프가 늘면 토큰당 연산량이 비례해 증가하고 vLLM·llama.cpp 공식 병합 경로는 아직 미확인."
+  },
   {
     vendor: "other", vendorName: "기타", name: "Z.ai GLM-5.4", date: "2026-12-23",
     role: "오픈 루프 MoE · 멀티모달", ctx: "1M (출력 128K)", pop: 4, popLabel: "4/5 · 첫 Loop Transformer 플래그십 · 오픈웨이트 공개",
