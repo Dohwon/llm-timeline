@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 98종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 98종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 99종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 99종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-26 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-27 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1358,6 +1358,12 @@ const ITEMS = [
   },
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
+  {
+    vendor: "other", vendorName: "기타", name: "Tencent Hy4.1 flash", date: "2026-12-24",
+    role: "오픈 멀티모달 · 컴퓨터 사용 MoE", ctx: "Tencent Hy · 1M (220B/12B 활성)", pop: 4, popLabel: "4/5 · OSWorld 2.1 74.9% · Day-zero vLLM 지원",
+    features: "텐센트 Hy 팀이 Hugging Face·ModelScope·AtomGit에 공개한 오픈웨이트 멀티모달 MoE 모델(BF16·INT4, 42층 백본, 텍스트 11.3B+비전 0.43B 활성, Engram 63.5B 포함 총 220B). 1M 컨텍스트와 하이브리드 어텐션(Sparse+SWA), 내장 5층 투기적 디코더(DFly2.1)를 갖췄으며, Hy4 flash 동일 백본 위에 WorkBuddy 하네스 강화학습 사후학습으로 OSWorld 2.1 74.9%(+6.8pt)·프론트엔드·오피스 문서 편집 성능을 끌어올렸고 Day-zero vLLM 서빙 레시피를 제공한다.",
+    limits: "Tencent Hy License 1.0(Apache 2.0 기반이나 연 매출 5,000만 달러 초과 MaaS·MAU 1억 초과 서비스는 별도 상업 라이선스 필요). 벤치마크 수치는 텐센트 자체 발표로 독립 재현 전이며, 풀 가중치(440.5GB)·INT4(215.4GB) 모두 대형 GPU 인프라가 필요."
+  },
   {
     vendor: "other", vendorName: "기타", name: "NII LLM-jp-Live", date: "2026-12-25",
     role: "오픈 풀듀플렉스 음성 대화", ctx: "Apache 2.0 · 8B", pop: 4, popLabel: "4/5 · VAP+RL 발화 타이밍 · 8B로 122B급 대화 평가",
