@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 101종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 101종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 103종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 103종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-30 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2026-12-31 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1371,6 +1371,18 @@ const ITEMS = [
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
   {
+    vendor: "other", vendorName: "기타", name: "Qwen-Image-3.5", date: "2026-12-30",
+    role: "멀티턴 이미지 생성·편집", ctx: "Alibaba Cloud API · $0.012/1K", pop: 4, popLabel: "4/5 · Arena 편집 공동 3위(1,481) · 100회+ 일관성",
+    features: "알리바바 Qwen 팀의 이미지 생성·편집 모델. 100회 이상 연속 편집에도 이전 편집 영역을 유지하는 픽셀 수준 일관성을 내세우며, 최대 10장 참조 이미지 합성, 네이티브 투명 배경 출력, 다국어 텍스트 렌더링을 지원. Arena Image Edit 리더보드 1,481점으로 모델 기준 공동 3위(Google Nano Banana 3 1,470점 상회), API 가격은 1K $0.012 · 2K $0.024로 전작 대비 대폭 인하.",
+    limits: "가중치 미공개 클로즈드 API 전용이며 독립 라이선스·벤치마크 검증 정보가 제한적. 100회+ 일관성은 개발사 자체 주장이고, 참조 이미지 입력 단가는 $0.003→$0.008로 상승."
+  },
+  {
+    vendor: "other", vendorName: "기타", name: "Qwen-Audio-4", date: "2026-12-30",
+    role: "풀듀플렉스 음성·TTS·ASR", ctx: "Alibaba API · Live 분당 $0.027", pop: 4, popLabel: "4/5 · AA 영어 TTS·클로닝 1위 · 자체 칩 학습",
+    features: "알리바바의 3종 음성 AI 패밀리(Live · TTS · ASR). Qwen-Audio-4-Live는 풀듀플렉스로 말하면서 듣고 음성으로 코딩 작업 수정·취소까지 가능(분당 0.18위안/$0.027~). TTS는 138개 언어·24방언을 지원하며 Artificial Analysis 영어 음성합성·보이스 클로닝 블라인드 1위. ASR은 153개 언어·실시간 화자분리·화면 시각 컨텍스트 연동을 지원. 사후학습 일부를 알리바바 T-Head 자체 칩(Zhenwu 810)에서 수행.",
+    limits: "Aliyun(중국) 플랫폼 우선 공개로 글로벌 Alibaba Cloud API 제공은 순차 확대 중. 일부 벤치마크(FDB 등) 수치는 중국 2차 매체 보도 기준이며 알리바바 영문 공식 포스트로 독립 재확인 필요."
+  },
+  {
     vendor: "other", vendorName: "기타", name: "Tencent Hy4.1 flash", date: "2026-12-24",
     role: "오픈 멀티모달 · 컴퓨터 사용 MoE", ctx: "Tencent Hy · 1M (220B/12B 활성)", pop: 4, popLabel: "4/5 · OSWorld 2.1 74.9% · Day-zero vLLM 지원",
     features: "텐센트 Hy 팀이 Hugging Face·ModelScope·AtomGit에 공개한 오픈웨이트 멀티모달 MoE 모델(BF16·INT4, 42층 백본, 텍스트 11.3B+비전 0.43B 활성, Engram 63.5B 포함 총 220B). 1M 컨텍스트와 하이브리드 어텐션(Sparse+SWA), 내장 5층 투기적 디코더(DFly2.1)를 갖췄으며, Hy4 flash 동일 백본 위에 WorkBuddy 하네스 강화학습 사후학습으로 OSWorld 2.1 74.9%(+6.8pt)·프론트엔드·오피스 문서 편집 성능을 끌어올렸고 Day-zero vLLM 서빙 레시피를 제공한다.",
@@ -1390,9 +1402,9 @@ const ITEMS = [
   },
   {
     vendor: "other", vendorName: "기타", name: "MiniCPM-o 5.5", date: "2026-12-23",
-    role: "풀듀플렉스 옴니모달 에이전트", ctx: "API · 35B-A3B MoE", pop: 4, popLabel: "4/5 · 발화 중 추론·도구 호출 (OmniAgent-Flow)",
+    role: "풀듀플렉스 옴니모달 에이전트", ctx: "Apache 2.0 · 35B-A3B MoE", pop: 4, popLabel: "4/5 · 발화 중 추론·도구 호출 (OmniAgent-Flow)",
     features: "ModelBest·OpenBMB·THUNLP의 네이티브 풀듀플렉스 옴니모달 에이전트(35B 전체·~3B 활성 MoE). 실시간 WebSocket API(`fc_duplex: true`)로 듣고 보며 말하는 도중 추론과 외부 도구 호출을 끊김 없이 실행. LES 2.0 온디바이스 최적화로 메모리 82% 절감(42.4→7.58GiB)·P95 지연 0.88초·iPad 실시간 구동 주장.",
-    limits: "현재 글로벌 API·플레이그라운드만 공개됐고 오픈웨이트 가중치·배포 코드·컨텍스트 길이·API 가격은 미공개. 성능·메모리·지연 수치는 개발사 자체 측정."
+    limits: "12-23 API 공개에 이어 12-29 Apache 2.0 오픈웨이트(BF16·GGUF·GPTQ·AWQ)와 Transformers·vLLM-Omni·SGLang-Omni·llama.cpp-omni 배포 가이드를 공개. 성능·메모리·지연 수치는 개발사 자체 측정이며 실전 배포 검증이 별도 필요."
   },
   {
     vendor: "other", vendorName: "기타", name: "NVIDIA Dory2.0 4B", date: "2026-12-22",
