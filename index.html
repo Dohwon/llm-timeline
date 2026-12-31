@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 103종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 103종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 105종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 105종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2026-12-31 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2027-01-01 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
 </div>
 
 <script>
@@ -1368,8 +1368,20 @@ const ITEMS = [
     features: "전담 역할: OpenAI Codex 에이전트 루프(장기 세션 상태·컨텍스트 압축·병렬 서브에이전트 오케스트레이션·SKILL.md 스킬 탐색·턴 중 방향 수정)를 Amazon Bedrock 위에서 관리형으로 구동(Preview). 추론과 세션 상태는 Bedrock(KMS 암호화 옵션)에 두고, 로컬 도구·MCP 실행은 사용자 제어 환경(codex exec-server 또는 AgentCore Runtime)으로 분리해 엔터프라이즈 보안을 확보.",
     limits: "일부 AWS 리전 한정 Preview이며 프리뷰 기간 하네스 별도 요금은 무료(모델 추론·AWS 리소스 과금). IAM 역할 세션 2종 구성이 필수(IAM 사용자·루트 거부)이고, 외부 문서/도구 출력의 프롬프트 인젝션 방어와 승인 게이트는 개발팀 책임."
   },
+  {
+    vendor: "agent", vendorName: "에이전트", name: "카카오 하츠 (Hearts)", date: "2026-12-29",
+    role: "메신저 내 개인 AI 비서", ctx: "Kakao · 카카오톡(CBT · Kanana-o)", pop: 4, popLabel: "4/5 · 두 손가락 호출 · 송금·답장·선물",
+    features: "전담 역할: 별도 앱 없이 카카오톡 화면을 두 손가락으로 쓸어내려 호출하는 캐릭터(죠르디) 기반 개인 AI 에이전트(구 카나나 스페이스 개편). 자체 옴니모달 모델 Kanana-o로 음성·문자 요청을 이해해 미열람 메시지 요약, 답장 작성·전송, 과거 대화 검색, 일정 등록, 카카오페이 송금·혜택 조회, 선물 추천, 톡클라우드 파일 검색을 수행. 메시지 전송·읽음 처리·보이스톡 발신·송금 등 되돌리기 어려운 작업은 사전 승인 필수.",
+    limits: "사전 신청자 일부 대상 비공개 베타(CBT) 중이며 2027년 상반기 정식 출시 예정. 브라우저 직접 조작(1월 초 실험실 프리뷰)·AI 전화 기능은 2027 상반기 순차 추가 계획이고, 테스터 수·요금·송금 한도는 미공개."
+  },
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
+  {
+    vendor: "other", vendorName: "기타", name: "HyperCLOVA X OMNI", date: "2026-12-30",
+    role: "한국 웹 조작·멀티에이전트 오케스트레이터", ctx: "NAVER · 서버·Edge/Edge Decisions", pop: 4, popLabel: "4/5 · 한국 24개 사이트 692태스크 88.3% · 요청당 ~6원",
+    features: "네이버가 CLOVA 기술블로그와 arXiv(2612.43893)로 공개한 팀 리더(오케스트레이터)형 옴니모달 모델. 텍스트·이미지·비디오·오디오를 단일 모델로 이해하고 검색·브라우저 조작·전용 이미지 생성 모델 등 외부 도구를 호출해 다단계 작업을 완수(Hermes Agent 기반 계층 위임). 자체 한국 웹 24개 사이트·692태스크 평가에서 88.3%(GPT-6.1 Tera 92.2% 대비 -3.9%p, 비용 ~1/20·요청당 약 6원). 드론·현장 단말용 경량 모델 Edge·Edge Decisions도 동시 공개.",
+    limits: "로그인·본인인증·결제 및 최종 예약/게시 확정 버튼은 사용자에게 넘기도록 설계됨. 작은 글씨 판독이나 정밀한 버튼 클릭이 필요한 화면에서는 오류가 발생하며, 공공·국방·네이버 서비스 중심으로 적용 예정."
+  },
   {
     vendor: "other", vendorName: "기타", name: "Qwen-Image-3.5", date: "2026-12-30",
     role: "멀티턴 이미지 생성·편집", ctx: "Alibaba Cloud API · $0.012/1K", pop: 4, popLabel: "4/5 · Arena 편집 공동 3위(1,481) · 100회+ 일관성",
