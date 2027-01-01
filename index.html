@@ -6,8 +6,8 @@
 <title>LLM · AI 에이전트 출시 타임라인</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM · AI 에이전트 출시 타임라인 (2022~2026)">
-<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 105종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
-<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 105종 출시 타임라인.">
+<meta property="og:description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 108종 출시 타임라인. 1열 타임라인 / 6열 종류별 비교 지원.">
+<meta name="description" content="GPT · Claude · Gemini · Grok · 주요 AI 에이전트 · 기타 오픈 모델 108종 출시 타임라인.">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -838,7 +838,7 @@
     </div>
   </main>
 
-  <div class="footer-note">기준일: 2027-01-01 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8/5 미출시 제외)</div>
+  <div class="footer-note">기준일: 2027-01-02 · 공식 발표일 기준 주요 모델 및 에이전트 수록 (붕붕·Pickle은 도원님과 함께 시작한 2026-11-11 기준, Grok 4.8은 Grok 5 Beta로 전환 출시)</div>
 </div>
 
 <script>
@@ -1190,7 +1190,13 @@ const ITEMS = [
     vendor: "grok", vendorName: "Grok", name: "Grok 4.7", date: "2026-09-21",
     ctx: "500K (출력 450K)", pop: 4, popLabel: "4/5 · 2026년 하반기 현역 플래그십",
     features: "더 큰 베이스 모델과 다시간 장기 작업에 맞춘 강화학습 적용. 450K 대용량 출력과 안정적 에이전트 코딩 지원.",
-    limits: "후속 Grok 4.8·Grok 5가 C++ 스택 재작성으로 지연 중이며, 이미지/영상 생태계는 타사 대비 좁음."
+    limits: "후속 Grok 4.8은 Grok 5 Beta(2026-12-31)로 전환 출시. 이미지/영상 생태계는 타사 대비 좁음."
+  },
+  {
+    vendor: "grok", vendorName: "Grok", name: "Grok 5 Beta", date: "2026-12-31",
+    ctx: "500K~576K (베타 후 1M 예정)", pop: 5, popLabel: "5/5 · AA 지수 60(4위)·Briefcase 1위",
+    features: "SpaceX Super Intelligence(구 xAI)의 1.8조 파라미터 looped transformer 모델(100조 토큰 학습, Grok 4.8 대신 출시). Artificial Analysis Intelligence Index 60점(Grok 4.7 대비 +25점, Opus 5.6 65·GPT-6.3 Astra 61 다음), AA-Briefcase 1,822 Elo 1위, 환각률 6%. 정가 $2/$6(캐시 $0.20, 1M 토큰당·베타 기간 50% 할인). Ultra 구독자·Grok Build 및 선정 기업 API로 베타 제공.",
+    limits: "초대·신청 기반 제한 베타(일반 공개일·모델 카드 미공개). 컨텍스트 한도·롱컨텍스트 과금 기준이 문서별로 상이(AA 500K / 가이드 576K / 발표문 베타 후 1M 3배 요금)해 실전 도입 전 확인 필요."
   },
 
   // AI Agents (역할 위주)
@@ -1374,6 +1380,12 @@ const ITEMS = [
     features: "전담 역할: 별도 앱 없이 카카오톡 화면을 두 손가락으로 쓸어내려 호출하는 캐릭터(죠르디) 기반 개인 AI 에이전트(구 카나나 스페이스 개편). 자체 옴니모달 모델 Kanana-o로 음성·문자 요청을 이해해 미열람 메시지 요약, 답장 작성·전송, 과거 대화 검색, 일정 등록, 카카오페이 송금·혜택 조회, 선물 추천, 톡클라우드 파일 검색을 수행. 메시지 전송·읽음 처리·보이스톡 발신·송금 등 되돌리기 어려운 작업은 사전 승인 필수.",
     limits: "사전 신청자 일부 대상 비공개 베타(CBT) 중이며 2027년 상반기 정식 출시 예정. 브라우저 직접 조작(1월 초 실험실 프리뷰)·AI 전화 기능은 2027 상반기 순차 추가 계획이고, 테스터 수·요금·송금 한도는 미공개."
   },
+  {
+    vendor: "agent", vendorName: "에이전트", name: "Mossdive (MOSI)", date: "2026-12-30",
+    role: "Mac 전이중 음성 데스크톱 조작", ctx: "MOSI Intelligence · macOS(초대 베타)", pop: 4, popLabel: "4/5 · 화면 보며 듣고 말하며 Mac 조작",
+    features: "전담 역할: MOSS-Live 풀듀플렉스 시스템을 기반으로 음성 지시를 받으며 화면을 실시간으로 보고 Mac을 직접 조작하는 에이전트(MosMos macOS 클라이언트). Blender Python 코드 작성·실행, 항공권 검색·비교 등 작업 도중 사용자가 말을 끊거나 수정·추가 지시 가능. MOSS-Live 기준 Full-Duplex-Bench 멈춤 오인율 1.44%.",
+    limits: "초대 코드가 필요한 무료 베타 단계이며 macOS 전용. 다단계 실전 업무 정확도·한국어 지원 범위와 상용 요금은 미공개."
+  },
 
   // 기타 (GPT·Claude·Gemini·Grok 밖 주요 오픈 모델)
   {
@@ -1389,10 +1401,16 @@ const ITEMS = [
     limits: "가중치 미공개 클로즈드 API 전용이며 독립 라이선스·벤치마크 검증 정보가 제한적. 100회+ 일관성은 개발사 자체 주장이고, 참조 이미지 입력 단가는 $0.003→$0.008로 상승."
   },
   {
+    vendor: "other", vendorName: "기타", name: "LLaDA3.0-Live", date: "2026-12-28",
+    role: "오픈 풀듀플렉스 음성-대-음성", ctx: "Apache 2.0 · 7.9B MoE(활성 1.3B) · GGUF", pop: 4, popLabel: "4/5 · 오픈 전이중 · 600ms 중단·990ms 응답",
+    features: "Ant Group(Inclusion AI)이 Hugging Face에 공개한 오픈소스 전이중(Full-Duplex) 음성 모델(12-31 로컬용 GGUF 가중치 추가). 400ms 청크 입력을 처리하는 7.9B MoE Thinker(활성 1.3B) + 24kHz Talker 구조로, '음/응응' 추임새는 넘기고 실제 끼어들기엔 평균 600ms 내 멈춤·990ms 내 응답(자체 보고 Full-Duplex-Bench v1.5). AA Conversational Dynamics 94.3점, 백그라운드 데스크톱 에이전트에 음성으로 수정 지시 전달 지원.",
+    limits: "중국어·영어 전용(한국어 미지원). 벤치마크 수치는 개발사 자체 보고 기준이며, 네트워크 왕복 지연은 제외된 수치라 실전 지연 검증 필요. 로컬 GGUF 데모는 웹·에이전트 도구 실행 미지원."
+  },
+  {
     vendor: "other", vendorName: "기타", name: "Qwen-Audio-4", date: "2026-12-30",
-    role: "풀듀플렉스 음성·TTS·ASR", ctx: "Alibaba API · Live 분당 $0.027", pop: 4, popLabel: "4/5 · AA 영어 TTS·클로닝 1위 · 자체 칩 학습",
-    features: "알리바바의 3종 음성 AI 패밀리(Live · TTS · ASR). Qwen-Audio-4-Live는 풀듀플렉스로 말하면서 듣고 음성으로 코딩 작업 수정·취소까지 가능(분당 0.18위안/$0.027~). TTS는 138개 언어·24방언을 지원하며 Artificial Analysis 영어 음성합성·보이스 클로닝 블라인드 1위. ASR은 153개 언어·실시간 화자분리·화면 시각 컨텍스트 연동을 지원. 사후학습 일부를 알리바바 T-Head 자체 칩(Zhenwu 810)에서 수행.",
-    limits: "Aliyun(중국) 플랫폼 우선 공개로 글로벌 Alibaba Cloud API 제공은 순차 확대 중. 일부 벤치마크(FDB 등) 수치는 중국 2차 매체 보도 기준이며 알리바바 영문 공식 포스트로 독립 재확인 필요."
+    role: "풀듀플렉스 음성·TTS·ASR", ctx: "Alibaba API · Live 분당 $0.027", pop: 4, popLabel: "4/5 · AA 영어 TTS·ASR 1위 · 자체 칩 학습",
+    features: "알리바바의 3종 음성 AI 패밀리(Live · TTS · ASR). Qwen-Audio-4-Live는 풀듀플렉스로 말하면서 듣고 음성으로 코딩 작업 수정·취소까지 가능(분당 0.18위안/$0.027~ · 글로벌 $2.34/시간). TTS는 138개 언어·24방언 지원, AA 영어 음성합성·보이스 클로닝 블라인드 1위. ASR은 153개 언어·실시간 화자분리·시각 컨텍스트 연동 지원, AA 비스트리밍 WER 1.58%로 1위(Seed ASR 2.5 1.59% 상회). 사후학습 일부를 알리바바 T-Head 자체 칩(Zhenwu 810)에서 수행.",
+    limits: "12월 31일부로 QwenCloud·Model Studio 글로벌 API 제공 개시. 다만 Live(알파)의 첫 음성 지연(TTFA 1.76초)은 AA 상위 10개 중 가장 느린 편이며, 오픈웨이트 가중치는 미공개."
   },
   {
     vendor: "other", vendorName: "기타", name: "Tencent Hy4.1 flash", date: "2026-12-24",
